@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSnap PNG 导出工具</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <i data-lucide="sparkles"></i>
+                </span>
+                <div>
+                    <h1>CodeSnap</h1>
+                    <p>HTML / SVG / Markdown</p>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button id="open-file" class="btn btn-ghost" type="button">
+                    <i data-lucide="folder-open"></i>
+                    <span>打开</span>
+                </button>
+                <input type="file" id="file-input" accept=".html,.htm,.svg,.md,.markdown,.txt" hidden>
+
+                <label class="field compact">
+                    <span>宽</span>
+                    <input type="number" id="width" value="1000" min="1">
+                </label>
+                <label class="field compact">
+                    <span>高</span>
+                    <input type="number" id="height" value="700" min="1">
+                </label>
+                <button id="auto-size" class="btn icon-only" type="button" title="自动尺寸" aria-label="自动尺寸">
+                    <i data-lucide="scan-line"></i>
+                </button>
+
+                <label class="select-field" aria-label="导出倍率">
+                    <i data-lucide="layers"></i>
+                    <select id="resolution-scale">
+                        <option value="1">1x</option>
+                        <option value="2" selected>2x</option>
+                        <option value="3">3x</option>
+                        <option value="4">4x</option>
+                    </select>
+                </label>
+                <button id="save-png" class="btn btn-primary" type="button">
+                    <i data-lucide="download"></i>
+                    <span>保存 PNG</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <section class="editor-pane" aria-label="代码编辑器">
+                <div class="pane-toolbar">
+                    <label class="select-field wide" aria-label="内容类型">
+                        <i data-lucide="braces"></i>
+                        <select id="code-type">
+                            <option value="html">HTML</option>
+                            <option value="svg">SVG</option>
+                            <option value="markdown">Markdown</option>
+                        </select>
+                    </label>
+
+                    <div class="button-group">
+                        <button id="copy-code" class="btn icon-only" type="button" title="复制" aria-label="复制">
+                            <i data-lucide="copy"></i>
+                        </button>
+                        <button id="paste-code" class="btn icon-only" type="button" title="粘贴" aria-label="粘贴">
+                            <i data-lucide="clipboard-paste"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="editor"></div>
+            </section>
+
+            <div class="splitter" role="separator" aria-orientation="vertical" aria-label="调整分栏宽度">
+                <span></span>
+            </div>
+
+            <section class="preview-pane" aria-label="预览">
+                <div class="pane-toolbar align-right">
+                    <div class="zoom-controls">
+                        <button id="zoom-out" class="btn icon-only" type="button" title="缩小" aria-label="缩小">
+                            <i data-lucide="minus"></i>
+                        </button>
+                        <span id="zoom-level">100%</span>
+                        <button id="zoom-in" class="btn icon-only" type="button" title="放大" aria-label="放大">
+                            <i data-lucide="plus"></i>
+                        </button>
+                        <button id="zoom-reset" class="btn btn-ghost" type="button">
+                            <i data-lucide="rotate-ccw"></i>
+                            <span>重置</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="preview-wrapper">
+                    <div id="preview-stage">
+                        <div id="preview"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
